@@ -2,6 +2,12 @@ package com.care.people.exception;
 
 import org.springframework.http.HttpStatus;
 
+/**
+ * Exception thrown when no data is found for a given query
+ * (e.g., searching by filter criteria but result set is empty).
+ * <p>This exception maps to HTTP status {@code 404 Not Found}.
+ */
+
 public class NoDataFoundException extends RuntimeException {
 
     private final HttpStatus status;

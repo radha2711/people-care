@@ -3,6 +3,12 @@ package com.care.people.exception;
 import com.care.people.util.Constants;
 import org.springframework.http.HttpStatus;
 
+/**
+ * Exception thrown when a patient with the given ID cannot be found
+ *   in the PeopleCare system.
+ *  * <p>This exception maps to HTTP status {@code 404 Not Found}.
+ */
+
 public class PatientNotFoundException extends RuntimeException {
 
     private final HttpStatus status;

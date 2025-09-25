@@ -3,7 +3,14 @@ package com.care.people.exception;
 import com.care.people.util.Constants;
 import org.springframework.http.HttpStatus;
 
+/**
+ * Exception thrown when a specific entity (record) cannot be found
+ *  in the database by its ID or unique identifier.
+ *  <p>This exception maps to HTTP status {@code 404 Not Found}.
+ */
+
 public class EntityNotFoundException extends RuntimeException {
+
     private final HttpStatus status;
     private final String error;
 

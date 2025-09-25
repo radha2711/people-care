@@ -1,6 +1,14 @@
 package com.care.people.exception;
 
+/**
+ * Standard DTO for sending structured error details in API responses.
+ *  <p>This class is used by {@code PeopleGlobalException} to ensure all errors
+ *  returned by the PeopleCare API follow a consistent format. It helps clients
+ *  to debug issues easily by providing metadata such as requestId and timestamp.
+ */
+
 public class ErrorResponse {
+
     private int statusCode;
     private String error;
     private String message;

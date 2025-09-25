@@ -2,6 +2,13 @@ package com.care.people.exception;
 
 import org.springframework.http.HttpStatus;
 
+/**
+ * Exception thrown when a user attempts to perform an action
+ * they do not have sufficient privileges to execute.
+ *
+ * <p>This exception maps to HTTP status {@code 403 Forbidden}.
+ */
+
 public class ForbiddenException extends RuntimeException {
 
     private final HttpStatus status;

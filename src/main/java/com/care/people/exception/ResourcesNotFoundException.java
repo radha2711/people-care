@@ -3,8 +3,11 @@ package com.care.people.exception;
 import org.springframework.http.HttpStatus;
 
 /**
- * Custom exception for resource not found cases.
+ * Exception thrown when a requested resource (e.g., file, endpoint,
+ * or database record) cannot be located in the system.
+ * <p>This exception maps to HTTP status {@code 404 Not Found}.
  */
+
 public class ResourcesNotFoundException extends RuntimeException {
 
     private final HttpStatus status;
