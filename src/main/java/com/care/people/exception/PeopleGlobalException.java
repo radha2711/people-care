@@ -1,185 +1,194 @@
 package com.care.people.exception;
 
-import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.*;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import java.time.OffsetDateTime;
-import java.util.UUID;
+import org.springframework.web.context.request.WebRequest;
 
-/**
- * Global exception handler for PeopleCare application.
- * Provides consistent error responses with requestId and error details.
- */
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 @RestControllerAdvice
 public class PeopleGlobalException {
 
-    // --- Utility Methods ---
 
     /**
-     * Returns the request ID from the HTTP header "X-Request-Id" if provided,
-     * otherwise generates a new random UUID. Used for tracing requests.
+     * This method generates or retrieves a unique request ID.
+     * It checks if the `X-Request-Id` header is provided; if not, it generates a new UUID.
+     *
+     * @param request The WebRequest object containing the HTTP request details.
+     * @return A unique request ID (either from the header or newly generated).
      */
 
-    private static String getOrGenerateRequestId(HttpServletRequest request) {
+    private String getOrGenerateRequestId(WebRequest request) {
         String id = request.getHeader("X-Request-Id");
         return (id == null || id.isBlank()) ? UUID.randomUUID().toString() : id;
     }
 
     /**
-     * Returns the current timestamp in ISO-8601 format.
+     * This method builds a response body as a map with all the details about the error.
+     * It includes the HTTP status, error message, timestamp, request path, and any extra details.
+     *
+     * @param status The HTTP status code (e.g., 400, 404, 500).
+     * @param error A short error label (e.g., "Not Found", "Bad Request").
+     * @param message A detailed error message describing what went wrong.
+     * @param path The request URL path that caused the error.
+     * @param details Extra details about the exception.
+     * @param requestId A unique request ID.
+     * @return A map containing all the error details.
      */
 
-    private static String nowIso() {
-        return OffsetDateTime.now().toString();
+    private Map<String, Object> buildBody(HttpStatus status, String error, String message, String path, Object details, String requestId) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("status", status.value());
+        body.put("error", error);
+        body.put("message", message);
+        body.put("requestId", requestId);
+        body.put("path", path);
+        body.put("timestamp", LocalDateTime.now().toString());
+        body.put("details", details);
+        return body;
     }
 
-    // --- Response Builder ---
-
     /**
-     * Builds a standard error response object to return to the client.
-     * Automatically fills errorDetails with the exception message if null/blank.
-     */
-
-    private ResponseEntity<ErrorResponse> buildResponse(HttpStatus status,
-                                                        String error,
-                                                        String message,
-                                                        HttpServletRequest request,
-                                                        Object errorDetails) {
-        String requestId = getOrGenerateRequestId(request);
-
-        // Fallback: if no details provided, use message
-
-        Object details = (errorDetails == null || (errorDetails instanceof String s && s.isBlank()))
-                ? message
-                : errorDetails;
-
-        ErrorResponse body = ErrorResponse.of(
-                status.value(),
-                error,
-                message,
-                requestId,
-                request.getRequestURL().toString(),
-                nowIso(),
-                details
-        );
-
-        return ResponseEntity.status(status)
-                .header("X-Request-Id", requestId)
-                .body(body);
-    }
-
-    // --- Custom Exception Handlers ---
-
-    /**
-     * Thrown when a patient with the given ID is not found (returns 404).
+     * This method handles the PatientNotFoundException.
+     * It catches this specific exception, builds the response body, and returns it.
+     *
+     * @param ex The thrown PatientNotFoundException.
+     * @param request The WebRequest object containing the HTTP request details.
+     * @return A ResponseEntity with a custom error response.
      */
 
     @ExceptionHandler(PatientNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handlePatientNotFound(PatientNotFoundException ex, HttpServletRequest request) {
-        return buildResponse(ex.getStatus(), ex.getError(), ex.getMessage(), request, ex.getMessage());
+    public ResponseEntity<Object> handlePatientNotFound(PatientNotFoundException ex, WebRequest request) {
+        String path = request.getDescription(false).replace("uri=", "");
+        String requestId = getOrGenerateRequestId(request);
+        Map<String, Object> body = buildBody(ex.getStatus(), ex.getError(), ex.getMessage(), path, ex.getMessage(), requestId);
+        return new ResponseEntity<>(body, ex.getStatus());
     }
 
     /**
-     * Thrown when a specific entity cannot be found in the database (returns 404).
-     */
-    @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleEntityNotFound(EntityNotFoundException ex, HttpServletRequest request) {
-        return buildResponse(ex.getStatus(), ex.getError(), ex.getMessage(), request, ex.getMessage());
-    }
-
-    /**
-     * Thrown when input or request data fails validation (returns 400 Bad Request).
+     * This method handles the DataValidationException.
+     * It catches this specific exception, builds the response body, and returns it.
+     *
+     * @param ex The thrown DataValidationException.
+     * @param request The WebRequest object containing the HTTP request details.
+     * @return A ResponseEntity with a custom error response.
      */
 
     @ExceptionHandler(DataValidationException.class)
-    public ResponseEntity<ErrorResponse> handleDataValidation(DataValidationException ex, HttpServletRequest request) {
-        return buildResponse(ex.getStatus(), ex.getError(), ex.getMessage(), request, ex.getMessage());
+    public ResponseEntity<Object> handleValidation(DataValidationException ex, WebRequest request) {
+        String path = request.getDescription(false).replace("uri=", "");
+        String requestId = getOrGenerateRequestId(request);
+        Map<String, Object> body = buildBody(ex.getStatus(), ex.getError(), ex.getMessage(), path, ex.getMessage(), requestId);
+        return new ResponseEntity<>(body, ex.getStatus());
     }
 
     /**
-     * Thrown when a user is authenticated but not allowed to perform an action (returns 403).
+     * This method handles the ForbiddenException.
+     * It catches this specific exception, builds the response body, and returns it.
+     *
+     * @param ex The thrown ForbiddenException.
+     * @param request The WebRequest object containing the HTTP request details.
+     * @return A ResponseEntity with a custom error response.
      */
 
     @ExceptionHandler(ForbiddenException.class)
-    public ResponseEntity<ErrorResponse> handleForbidden(ForbiddenException ex, HttpServletRequest request) {
-        return buildResponse(ex.getStatus(), ex.getError(), ex.getMessage(), request, ex.getMessage());
+    public ResponseEntity<Object> handleForbidden(ForbiddenException ex, WebRequest request) {
+        String path = request.getDescription(false).replace("uri=", "");
+        String requestId = getOrGenerateRequestId(request);
+        Map<String, Object> body = buildBody(ex.getStatus(), ex.getError(), ex.getMessage(), path, ex.getMessage(), requestId);
+        return new ResponseEntity<>(body, ex.getStatus());
     }
 
     /**
-     * Thrown for unexpected server-side errors (returns 500).
-     */
-
-    @ExceptionHandler(InternalServerErrorException.class)
-    public ResponseEntity<ErrorResponse> handleInternalServerError(InternalServerErrorException ex, HttpServletRequest request) {
-        return buildResponse(ex.getStatus(), ex.getError(), ex.getMessage(), request, ex.getMessage());
-    }
-
-    /**
-     * Thrown when no data is found for a given query (returns 404).
+     * This method handles the NoDataFoundException.
+     * It catches this specific exception, builds the response body, and returns it.
+     *
+     * @param ex The thrown NoDataFoundException.
+     * @param request The WebRequest object containing the HTTP request details.
+     * @return A ResponseEntity with a custom error response.
      */
 
     @ExceptionHandler(NoDataFoundException.class)
-    public ResponseEntity<ErrorResponse> handleNoDataFound(NoDataFoundException ex, HttpServletRequest request) {
-        return buildResponse(ex.getStatus(), ex.getError(), ex.getMessage(), request, ex.getMessage());
+    public ResponseEntity<Object> handleNoData(NoDataFoundException ex, WebRequest request) {
+        String path = request.getDescription(false).replace("uri=", "");
+        String requestId = getOrGenerateRequestId(request);
+        Map<String, Object> body = buildBody(ex.getStatus(), ex.getError(), ex.getMessage(), path, ex.getMessage(), requestId);
+        return new ResponseEntity<>(body, ex.getStatus());
     }
 
     /**
-     * Thrown when a requested resource (entity, record, etc.) is not found (returns 404).
-     */
-
-    @ExceptionHandler(ResourcesNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleResourceNotFound(ResourcesNotFoundException ex, HttpServletRequest request) {
-        return buildResponse(ex.getStatus(), ex.getError(), ex.getMessage(), request, ex.getMessage());
-    }
-
-    // --- Built-in / Common Exception Handlers ---
-
-    /**
-     * Thrown when an error occurs while accessing the database or data source (returns 500).
+     * This method handles DataAccessException, which typically occurs when interacting with a database.
+     * It catches the exception, builds the response body with the error details, and returns it.
+     *
+     * @param ex The thrown DataAccessException.
+     * @param request The WebRequest object containing the HTTP request details.
+     * @return A ResponseEntity with a custom error response.
      */
 
     @ExceptionHandler(DataAccessException.class)
-    public ResponseEntity<ErrorResponse> handleDataAccess(DataAccessException ex, HttpServletRequest request) {
-        String mostSpecific = (ex.getMostSpecificCause() != null)
-                ? ex.getMostSpecificCause().getMessage()
-                : ex.getMessage();
-        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Data Access Error", mostSpecific, request, mostSpecific);
+    public ResponseEntity<Object> handleDataAccess(DataAccessException ex, WebRequest request) {
+        String rootCause = (ex.getMostSpecificCause() != null) ? ex.getMostSpecificCause().getMessage() : ex.getMessage();
+        String path = request.getDescription(false).replace("uri=", "");
+        String requestId = getOrGenerateRequestId(request);
+        Map<String, Object> body = buildBody(HttpStatus.INTERNAL_SERVER_ERROR, "Data Access Error", rootCause, path, rootCause, requestId);
+        return new ResponseEntity<>(body, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     /**
-     * Thrown when an HTTP request uses a method (GET, POST, etc.)
-     * that is not supported by the targeted endpoint (returns 405).
+     * This method handles the HttpRequestMethodNotSupportedException, which occurs when the HTTP method (GET, POST, etc.)
+     * is not supported for the requested resource.
+     *
+     * @param ex The thrown HttpRequestMethodNotSupportedException.
+     * @param request The WebRequest object containing the HTTP request details.
+     * @return A ResponseEntity with a custom error response.
      */
 
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
-    public ResponseEntity<ErrorResponse> handleMethodNotAllowed(HttpRequestMethodNotSupportedException ex, HttpServletRequest request) {
-        return buildResponse(HttpStatus.METHOD_NOT_ALLOWED, "Method Not Allowed", "HTTP method not allowed.", request, ex.getMessage());
+    public ResponseEntity<Object> handleMethodNotAllowed(HttpRequestMethodNotSupportedException ex, WebRequest request) {
+        String path = request.getDescription(false).replace("uri=", "");
+        String requestId = getOrGenerateRequestId(request);
+        Map<String, Object> body = buildBody(HttpStatus.METHOD_NOT_ALLOWED, "Method Not Allowed", "Invalid HTTP method", path, ex.getMessage(), requestId);
+        return new ResponseEntity<>(body, HttpStatus.METHOD_NOT_ALLOWED);
     }
 
     /**
-     * Thrown by the JVM when code tries to call a method that does not exist at runtime
-     * (e.g., version mismatch or wrong endpoint).
-     */
-
-    @ExceptionHandler(NoSuchMethodError.class)
-    public ResponseEntity<ErrorResponse> handleNotFound(NoSuchMethodError ex, HttpServletRequest request) {
-        return buildResponse(HttpStatus.NOT_FOUND, "Not Found", "Endpoint not found.", request, ex.getMessage());
-    }
-
-    // --- Fallback Handler ---
-    /**
-     * Fallback handler for all uncaught exceptions.
-     * Ensures any unexpected error is returned as a 500 response.
+     * This method handles any generic Exception that is not explicitly handled by the other methods.
+     * If the request path starts with "/v3/api-docs" or "/swagger-ui", it simply rethrows the exception.
+     * Otherwise, it constructs a generic error response.
+     *
+     * @param ex The thrown Exception.
+     * @param request The WebRequest object containing the HTTP request details.
+     * @return A ResponseEntity with a custom error response.
+     * @throws Exception If the path matches "/v3/api-docs" or "/swagger-ui", the exception is rethrown.
      */
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleUnexpected(Exception ex, HttpServletRequest request) {
-        // Here you can log stack trace with requestId for debugging
-        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected Error",
-                "Something went wrong. Please try again later.", request, ex.getMessage());
+    public ResponseEntity<Object> handleGeneric(Exception ex, WebRequest request) throws Exception {
+        String path = request.getDescription(false).replace("uri=", "");
+        String requestId = getOrGenerateRequestId(request);
+
+        /**
+         * If the request is related to Swagger or API docs, rethrow the exception
+         */
+
+        if (path.startsWith("/v3/api-docs") || path.startsWith("/swagger-ui")) {
+            throw ex;
+        }
+
+        Map<String, Object> body = buildBody(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Internal Server Error",
+                "Something went wrong. Please contact support.",
+                path,
+                ex.getMessage(),
+                requestId
+        );
+        return new ResponseEntity<>(body, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }

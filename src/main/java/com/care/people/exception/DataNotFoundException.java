@@ -8,9 +8,7 @@ import org.springframework.http.HttpStatus;
  * cannot be found in the system.
  * <p>This exception maps to HTTP status {@code 404 Not Found}.
  */
-
 public class DataNotFoundException extends Exception {
-
     private final HttpStatus status;
     private final String error;
 
