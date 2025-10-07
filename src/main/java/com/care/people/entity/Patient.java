@@ -1,34 +1,57 @@
 package com.care.people.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import com.care.people.util.Gender;
+import com.care.people.util.PatientType;
+import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.cglib.core.Local;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+
 import java.time.LocalDateTime;
 
 
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 @Entity
+@Table(name = "patient")
 public class Patient {
 
-    @GeneratedValue
+
     @Id
+    @GeneratedValue
     int id;
+
+    @Column(name = "user_id")
     int userId;
     String firstName;
     String lastName;
     String dob;
-    String gender;
+    @Enumerated(EnumType.STRING)
+    Gender gender;
     String contactInfo;
     String address;
-    String patientType;
+    @Enumerated(EnumType.STRING)
+    PatientType patientType;
     LocalDateTime createdAt;
     LocalDateTime updatedAt;
+
+    public Patient() {
+    }
+
+    public Patient(int id, int userId, String firstName, String lastName, String dob, Gender gender, String contactInfo, String address, PatientType patientType) {
+        this.id = id;
+        this.userId = userId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.dob = dob;
+        this.gender = gender;
+        this.contactInfo = contactInfo;
+        this.address = address;
+        this.patientType = patientType;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
 
     public int getId() {
         return id;
@@ -70,11 +93,11 @@ public class Patient {
         this.dob = dob;
     }
 
-    public String getGender() {
+    public Gender getGender() {
         return gender;
     }
 
-    public void setGender(String gender) {
+    public void setGender(Gender gender) {
         this.gender = gender;
     }
 
@@ -94,11 +117,11 @@ public class Patient {
         this.address = address;
     }
 
-    public String getPatientType() {
+    public PatientType getPatientType() {
         return patientType;
     }
 
-    public void setPatientType(String patientType) {
+    public void setPatientType(PatientType patientType) {
         this.patientType = patientType;
     }
 

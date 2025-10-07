@@ -15,23 +15,44 @@ import org.springframework.stereotype.Service;
 public class PatientServiceImpl implements PatientService {
 
 @Autowired
-    PatientRepository patientRepository;
+PatientRepository patientRepository;
+
+public PatientServiceImpl(PatientRepository patientRepository){
+    this.patientRepository = patientRepository;
+}
+
 
     @Override
     public PatientResponseDto savePatient(PatientRequestDto patientRequestDto) {
          Patient patient =new Patient();
-
+         patient.setUserId(patientRequestDto.getUserId());
          patient.setFirstName(patientRequestDto.getFirstName());
          patient.setLastName(patientRequestDto.getLastName());
          patient.setDob(patientRequestDto.getDob());
+         patient.setGender((patientRequestDto.getGender()));
+         patient.setContactInfo(patientRequestDto.getContactInfo());
+         patient.setAddress(patientRequestDto.getAddress());
+         patient.setCreatedAt(patientRequestDto.getCreatedAt());
+         patient.setUpdatedAt(patientRequestDto.getUpdatedAt());
+         patient.setPatientType(patientRequestDto.getPatientType());
+
 
          Patient patientRepo = patientRepository.save(patient);
 
          PatientResponseDto patientResponseDto = new PatientResponseDto();
         patientResponseDto.setId(patientRepo.getId());
+        patientResponseDto.setUserId(patientRepo.getUserId());
+        patientResponseDto.setFirstName(patientRepo.getFirstName());
+        patientResponseDto.setLastName(patientRepo.getLastName());
+        patientResponseDto.setAddress(patientRepo.getAddress());
+        patientResponseDto.setContactInfo(patientRepo.getContactInfo());
+        patientResponseDto.setDob(patientRepo.getDob());
+        patientResponseDto.setGender(patientRepo.getGender());
         patientResponseDto.setPatientType(patientRepo.getPatientType());
         patientResponseDto.setCreatedAt(patientRepo.getCreatedAt());
         patientResponseDto.setUpdatedAt(patientRepo.getUpdatedAt());
+
+
 
         return patientResponseDto;
     }
@@ -43,9 +64,16 @@ public class PatientServiceImpl implements PatientService {
 
         PatientResponseDto patientResponseDto = new PatientResponseDto();
         patientResponseDto.setId(patientRepo.getId());
+        patientResponseDto.setUserId(patientRepo.getUserId());
+        patientResponseDto.setFirstName(patientRepo.getFirstName());
+        patientResponseDto.setLastName(patientRepo.getLastName());
+        patientResponseDto.setDob(patientRepo.getDob());
+        patientResponseDto.setGender(patientRepo.getGender());
         patientResponseDto.setPatientType(patientRepo.getPatientType());
         patientResponseDto.setCreatedAt(patientRepo.getCreatedAt());
         patientResponseDto.setUpdatedAt(patientRepo.getUpdatedAt());
+        patientResponseDto.setContactInfo(patientRepo.getContactInfo());
+        patientResponseDto.setAddress(patientRepo.getAddress());
 
         return patientResponseDto;
     }
@@ -55,22 +83,29 @@ public class PatientServiceImpl implements PatientService {
 
 
        Patient patientRepo = patientRepository.findById(id).orElseThrow( () -> new RuntimeException("Patient not found with id: " + id));
-
+        patientRepo.setUserId(patientRequestDto.getUserId());
         patientRepo.setFirstName(patientRequestDto.getFirstName());
         patientRepo.setLastName(patientRequestDto.getLastName());
         patientRepo.setAddress(patientRequestDto.getAddress());
+        patientRepo.setGender(patientRequestDto.getGender());
+        patientRepo.setDob(patientRequestDto.getDob());
+        patientRepo.setPatientType(patientRequestDto.getPatientType());
         patientRepo.setContactInfo(patientRequestDto.getContactInfo());
+        patientRepo.setCreatedAt(patientRequestDto.getCreatedAt());
+        patientRepo.setUpdatedAt(patientRequestDto.getUpdatedAt());
 
-        patientRepository.save(patientRepo);
+       Patient updatedRepo = patientRepository.save(patientRepo);
        PatientResponseDto patientResponseDto = new PatientResponseDto();
-       patientResponseDto.setId(patientRepo.getId());
-       patientResponseDto.setFirstName(patientRepo.getFirstName());
-       patientResponseDto.setLastName(patientRepo.getLastName());
-       patientResponseDto.setAddress(patientRepo.getAddress());
-       patientResponseDto.setContactInfo(patientRepo.getContactInfo());
-       patientResponseDto.setPatientType(patientRepo.getPatientType());
-       patientResponseDto.setUpdatedAt(patientRepo.getUpdatedAt());
-       patientResponseDto.setCreatedAt(patientRepo.getCreatedAt());
+       patientResponseDto.setId(updatedRepo.getId());
+       patientResponseDto.setFirstName(updatedRepo.getFirstName());
+       patientResponseDto.setLastName(updatedRepo.getLastName());
+       patientResponseDto.setDob(updatedRepo.getDob());
+       patientResponseDto.setGender(updatedRepo.getGender());
+       patientResponseDto.setAddress(updatedRepo.getAddress());
+       patientResponseDto.setContactInfo(updatedRepo.getContactInfo());
+       patientResponseDto.setPatientType(updatedRepo.getPatientType());
+       patientResponseDto.setUpdatedAt(updatedRepo.getUpdatedAt());
+       patientResponseDto.setCreatedAt(updatedRepo.getCreatedAt());
         return patientResponseDto;
     }
 }

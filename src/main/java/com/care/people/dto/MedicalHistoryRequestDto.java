@@ -13,18 +13,18 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class MedicalHistoryRequestDto {
 
-    int id;
+    int patientId;
     LocalDate recordDate;
     String visitNotes;
     String disease;
     String prescriptionSummary;
 
-    public int getId() {
-        return id;
+    public int getPatientId() {
+        return patientId;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setPatientId(int patientId) {
+        this.patientId = patientId;
     }
 
     public LocalDate getRecordDate() {
@@ -60,7 +60,7 @@ public class MedicalHistoryRequestDto {
     @Override
     public String toString() {
         return "MedicalHistoryRequestDto{" +
-                "id=" + id +
+                "patentId=" + patientId +
                 ", recordDate=" + recordDate +
                 ", visitNotes='" + visitNotes + '\'' +
                 ", disease='" + disease + '\'' +

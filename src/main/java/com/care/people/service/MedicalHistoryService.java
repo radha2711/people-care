@@ -5,5 +5,5 @@ import com.care.people.dto.MedicalHistoryResponseDto;
 
 public interface MedicalHistoryService {
     MedicalHistoryResponseDto getById(Integer id);
-    MedicalHistoryResponseDto updateMedicalHistory(int id, MedicalHistoryRequestDto medicalHistoryRequestDto);
+    MedicalHistoryResponseDto addMedicalHistory( MedicalHistoryRequestDto medicalHistoryRequestDto);
 }

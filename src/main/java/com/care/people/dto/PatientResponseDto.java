@@ -1,5 +1,8 @@
 package com.care.people.dto;
 
+import com.care.people.util.Gender;
+import com.care.people.util.PatientType;
+import jakarta.persistence.Id;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -15,7 +18,9 @@ public class PatientResponseDto {
     int userId;
     String firstName;
     String lastName;
-    String patientType;
+    PatientType patientType;
+    Gender gender;
+    String dob;
     String contactInfo;
     String address;
     LocalDateTime createdAt;
@@ -69,11 +74,11 @@ public class PatientResponseDto {
         this.address = address;
     }
 
-    public String getPatientType() {
+    public PatientType getPatientType() {
         return patientType;
     }
 
-    public void setPatientType(String patientType) {
+    public void setPatientType(PatientType patientType) {
         this.patientType = patientType;
     }
 
@@ -93,6 +98,22 @@ public class PatientResponseDto {
         this.updatedAt = updatedAt;
     }
 
+    public Gender getGender() {
+        return gender;
+    }
+
+    public void setGender(Gender gender) {
+        this.gender = gender;
+    }
+
+    public String getDob() {
+        return dob;
+    }
+
+    public void setDob(String dob) {
+        this.dob = dob;
+    }
+
     @Override
     public String toString() {
         return "PatientResponseDto{" +
@@ -100,7 +121,9 @@ public class PatientResponseDto {
                 ", userId=" + userId +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
-                ", patientType='" + patientType + '\'' +
+                ", patientType=" + patientType +
+                ", gender=" + gender +
+                ", dob='" + dob + '\'' +
                 ", contactInfo='" + contactInfo + '\'' +
                 ", address='" + address + '\'' +
                 ", createdAt=" + createdAt +

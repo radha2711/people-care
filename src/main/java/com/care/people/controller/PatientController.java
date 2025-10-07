@@ -14,7 +14,9 @@ public class PatientController {
     @Autowired
     PatientServiceImpl patientServiceImpl;
 
-
+    public PatientController(PatientServiceImpl patientServiceImpl){
+        this.patientServiceImpl = patientServiceImpl;
+    }
 
     @PostMapping("/patients")
     public PatientResponseDto savePatient (@RequestBody PatientRequestDto patientrequestDto){

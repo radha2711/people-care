@@ -1,6 +1,8 @@
 package com.care.people.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -12,24 +14,29 @@ import java.time.LocalDate;
 @Entity
 @Getter
 @Setter
-@NoArgsConstructor
+
 
 public class MedicalHistory {
     @Id
+    @GeneratedValue
     int id;
-    int patient_id;
-    LocalDate record_date;
+    int patientId;
+    LocalDate recordDate;
     String disease;
-    String prescription_summary;
-    String visit_notes;
+    String prescriptionSummary;
+    String visitNotes;
 
-    public MedicalHistory(int id, int patient_id, LocalDate record_date, String disease, String prescription_summary, String visit_notes) {
+    public MedicalHistory() {
+    }
+
+
+    public MedicalHistory(int id, int patientId, String disease, String prescriptionSummary, String visitNotes) {
         this.id = id;
-        this.patient_id = patient_id;
-        this.record_date = record_date;
+        this.patientId = patientId;
+        this.recordDate = LocalDate.now();
         this.disease = disease;
-        this.prescription_summary = prescription_summary;
-        this.visit_notes = visit_notes;
+        this.prescriptionSummary = prescriptionSummary;
+        this.visitNotes = visitNotes;
     }
 
     public int getId() {
@@ -40,20 +47,20 @@ public class MedicalHistory {
         this.id = id;
     }
 
-    public int getPatient_id() {
-        return patient_id;
+    public int getPatientId() {
+        return patientId;
     }
 
-    public void setPatient_id(int patient_id) {
-        this.patient_id = patient_id;
+    public void setPatientId(int patientId) {
+        this.patientId = patientId;
     }
 
-    public LocalDate getRecord_date() {
-        return record_date;
+    public LocalDate getRecordDate() {
+        return recordDate;
     }
 
-    public void setRecord_date(LocalDate record_date) {
-        this.record_date = record_date;
+    public void setRecordDate(LocalDate recordDate) {
+        this.recordDate = recordDate;
     }
 
     public String getDisease() {
@@ -64,31 +71,31 @@ public class MedicalHistory {
         this.disease = disease;
     }
 
-    public String getPrescription_summary() {
-        return prescription_summary;
+    public String getPrescriptionSummary() {
+        return prescriptionSummary;
     }
 
-    public void setPrescription_summary(String prescription_summary) {
-        this.prescription_summary = prescription_summary;
+    public void setPrescriptionSummary(String prescriptionSummary) {
+        this.prescriptionSummary = prescriptionSummary;
     }
 
-    public String getVisit_notes() {
-        return visit_notes;
+    public String getVisitNotes() {
+        return visitNotes;
     }
 
-    public void setVisit_notes(String visit_notes) {
-        this.visit_notes = visit_notes;
+    public void setVisitNotes(String visitNotes) {
+        this.visitNotes = visitNotes;
     }
 
     @Override
     public String toString() {
         return "MedicalHistory{" +
                 "id=" + id +
-                ", patient_id=" + patient_id +
-                ", record_date='" + record_date + '\'' +
+                ", patientId=" + patientId +
+                ", recordDate=" + recordDate +
                 ", disease='" + disease + '\'' +
-                ", prescription_summary='" + prescription_summary + '\'' +
-                ", visit_notes='" + visit_notes + '\'' +
+                ", prescriptionSummary='" + prescriptionSummary + '\'' +
+                ", visitNotes='" + visitNotes + '\'' +
                 '}';
     }
 }
