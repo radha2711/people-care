@@ -1,5 +1,6 @@
 package com.care.people.dto;
 
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,6 +15,7 @@ import java.time.LocalDate;
 public class MedicalHistoryRequestDto {
 
     int patientId;
+    @NotNull(message = "date of record is required")
     LocalDate recordDate;
     String visitNotes;
     String disease;

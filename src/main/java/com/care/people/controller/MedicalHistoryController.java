@@ -5,6 +5,7 @@ import com.care.people.dto.MedicalHistoryResponseDto;
 import com.care.people.service.MedicalHistoryService;
 import com.care.people.service.impl.MedicalHistoryServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,12 +21,12 @@ public class MedicalHistoryController {
     }
 
     @GetMapping("patients/{id}/history")
-    public MedicalHistoryResponseDto fetchMedicalHistory(@PathVariable Integer id){
-        return medicalHistoryImpl.getById(id);
+    public ResponseEntity<MedicalHistoryResponseDto> fetchMedicalHistory(@PathVariable Integer id){
+        return ResponseEntity.ok(medicalHistoryImpl.getById(id));
     }
 
     @PostMapping("patients/{id}/history")
-    public  MedicalHistoryResponseDto saveMedicalHistory(@PathVariable int id, @RequestBody MedicalHistoryRequestDto medicalHistoryRequestDto){
-        return medicalHistoryImpl.addMedicalHistory(medicalHistoryRequestDto);
+    public  ResponseEntity<MedicalHistoryResponseDto> saveMedicalHistory(@PathVariable int id, @RequestBody MedicalHistoryRequestDto medicalHistoryRequestDto){
+        return ResponseEntity.ok(medicalHistoryImpl.addMedicalHistory(medicalHistoryRequestDto));
     }
 }

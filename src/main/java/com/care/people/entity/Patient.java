@@ -8,6 +8,7 @@ import org.springframework.cglib.core.Local;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 
@@ -26,7 +27,7 @@ public class Patient {
     int userId;
     String firstName;
     String lastName;
-    String dob;
+    LocalDate dob;
     @Enumerated(EnumType.STRING)
     Gender gender;
     String contactInfo;
@@ -39,7 +40,7 @@ public class Patient {
     public Patient() {
     }
 
-    public Patient(int id, int userId, String firstName, String lastName, String dob, Gender gender, String contactInfo, String address, PatientType patientType) {
+    public Patient(int id, int userId, String firstName, String lastName, LocalDate dob, Gender gender, String contactInfo, String address, PatientType patientType) {
         this.id = id;
         this.userId = userId;
         this.firstName = firstName;
@@ -85,11 +86,11 @@ public class Patient {
         this.lastName = lastName;
     }
 
-    public String getDob() {
+    public LocalDate getDob() {
         return dob;
     }
 
-    public void setDob(String dob) {
+    public void setDob(LocalDate dob) {
         this.dob = dob;
     }
 

@@ -5,6 +5,7 @@ import com.care.people.util.PatientType;
 import jakarta.persistence.Id;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Getter
@@ -20,7 +21,7 @@ public class PatientResponseDto {
     String lastName;
     PatientType patientType;
     Gender gender;
-    String dob;
+    LocalDate dob;
     String contactInfo;
     String address;
     LocalDateTime createdAt;
@@ -106,11 +107,11 @@ public class PatientResponseDto {
         this.gender = gender;
     }
 
-    public String getDob() {
+    public LocalDate getDob() {
         return dob;
     }
 
-    public void setDob(String dob) {
+    public void setDob(LocalDate dob) {
         this.dob = dob;
     }
 

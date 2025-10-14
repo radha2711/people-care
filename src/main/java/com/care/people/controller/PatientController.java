@@ -4,7 +4,10 @@ package com.care.people.controller;
 import com.care.people.dto.PatientRequestDto;
 import com.care.people.dto.PatientResponseDto;
 import com.care.people.service.impl.PatientServiceImpl;
+import jakarta.validation.Valid;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -19,18 +22,18 @@ public class PatientController {
     }
 
     @PostMapping("/patients")
-    public PatientResponseDto savePatient (@RequestBody PatientRequestDto patientrequestDto){
-        return patientServiceImpl.savePatient(patientrequestDto);
+    public ResponseEntity<PatientResponseDto> savePatient (@Valid @RequestBody PatientRequestDto patientrequestDto){
+        return ResponseEntity.ok(patientServiceImpl.savePatient(patientrequestDto));
     }
 
     @GetMapping("/patients/{id}")
-    public PatientResponseDto fetchPatientDetails(@PathVariable int id){
-        return patientServiceImpl.getById(id);
+    public ResponseEntity<PatientResponseDto> fetchPatientDetails(@PathVariable int id){
+        return ResponseEntity.ok(patientServiceImpl.getById(id));
     }
 
     @PutMapping("/patients/{id}")
-    public PatientResponseDto updatePatient(@RequestBody PatientRequestDto patientDto,@PathVariable int id){
-        return patientServiceImpl.updatePatientInfo(id,patientDto);
+    public ResponseEntity<PatientResponseDto> updatePatient(@Valid @RequestBody PatientRequestDto patientDto,@PathVariable int id){
+        return ResponseEntity.ok(patientServiceImpl.updatePatientInfo(id,patientDto));
     }
 
 
