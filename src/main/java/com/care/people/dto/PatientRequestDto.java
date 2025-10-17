@@ -3,20 +3,20 @@ package com.care.people.dto;
 import com.care.people.util.Gender;
 import com.care.people.util.PatientType;
 import jakarta.persistence.Column;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Past;
-import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+
+
 @Getter
 @Setter
 
 public class PatientRequestDto {
-
+        @NotNull
+        @Positive
         int userId;
         @NotBlank(message = " first name is required")
         String firstName;
@@ -29,7 +29,7 @@ public class PatientRequestDto {
         Gender gender;
     @NotNull(message = "patient type is required")
         PatientType patientType;
-    @NotBlank(message = "mobile number is required")
+    @NotNull(message = "mobile number is required")
     @Pattern(
             regexp = "^[7-9]\\d{9}$",
             message = "mobile number must be 10 digits and start with 6, 7, 8, or 9"

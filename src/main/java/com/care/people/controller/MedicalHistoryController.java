@@ -26,7 +26,7 @@ public class MedicalHistoryController {
     }
 
     @PostMapping("patients/{id}/history")
-    public  ResponseEntity<MedicalHistoryResponseDto> saveMedicalHistory(@PathVariable int id, @RequestBody MedicalHistoryRequestDto medicalHistoryRequestDto){
+    public  ResponseEntity<MedicalHistoryResponseDto> saveMedicalHistory(@RequestBody MedicalHistoryRequestDto medicalHistoryRequestDto){
         return ResponseEntity.ok(medicalHistoryImpl.addMedicalHistory(medicalHistoryRequestDto));
     }
 }

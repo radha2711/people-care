@@ -24,6 +24,10 @@ public PatientServiceImpl(PatientRepository patientRepository){
 
     @Override
     public PatientResponseDto savePatient(PatientRequestDto patientRequestDto) {
+        if (patientRepository.existsByUserId(patientRequestDto.getUserId())) {
+            throw new RuntimeException(
+                    "Patient with userId %d already exists".formatted(patientRequestDto.getUserId()));
+        }
          Patient patient =new Patient();
          patient.setUserId(patientRequestDto.getUserId());
          patient.setFirstName(patientRequestDto.getFirstName());
@@ -52,7 +56,7 @@ public PatientServiceImpl(PatientRepository patientRepository){
         patientResponseDto.setCreatedAt(patientRepo.getCreatedAt());
         patientResponseDto.setUpdatedAt(patientRepo.getUpdatedAt());
 
-
+        
 
         return patientResponseDto;
     }

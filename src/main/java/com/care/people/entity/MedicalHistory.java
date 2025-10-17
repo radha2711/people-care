@@ -1,9 +1,6 @@
 package com.care.people.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,11 +17,15 @@ public class MedicalHistory {
     @Id
     @GeneratedValue
     int id;
+    @Column(name = "patient_id", insertable = false, updatable = false)
     int patientId;
     LocalDate recordDate;
     String disease;
     String prescriptionSummary;
     String visitNotes;
+    @OneToOne
+    @JoinColumn(name = "patient_id") // PK and FK are the same column
+    private Patient patient;
 
     public MedicalHistory() {
     }
@@ -37,6 +38,14 @@ public class MedicalHistory {
         this.disease = disease;
         this.prescriptionSummary = prescriptionSummary;
         this.visitNotes = visitNotes;
+    }
+
+    public Patient getPatient() {
+        return patient;
+    }
+
+    public void setPatient(Patient patient) {
+        this.patient = patient;
     }
 
     public int getId() {

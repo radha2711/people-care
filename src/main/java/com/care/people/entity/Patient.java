@@ -23,7 +23,7 @@ public class Patient {
     @GeneratedValue
     int id;
 
-    @Column(name = "user_id")
+    @Column(name = "user_id", unique = true)
     int userId;
     String firstName;
     String lastName;
@@ -36,6 +36,9 @@ public class Patient {
     PatientType patientType;
     LocalDateTime createdAt;
     LocalDateTime updatedAt;
+    @OneToOne (mappedBy = "patient", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    MedicalHistory medicalHistory;
+
 
     public Patient() {
     }
@@ -52,6 +55,15 @@ public class Patient {
         this.patientType = patientType;
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
+    }
+
+    public MedicalHistory getMedicalHistory() {
+        return medicalHistory;
+    }
+
+    public void setMedicalHistory(MedicalHistory medicalHistory) {
+        this.medicalHistory = medicalHistory;
+        if (medicalHistory != null) medicalHistory.setPatient(this);
     }
 
     public int getId() {
@@ -141,6 +153,8 @@ public class Patient {
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
+
+
 
     @Override
     public String toString() {
