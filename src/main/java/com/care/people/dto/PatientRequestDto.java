@@ -2,7 +2,6 @@ package com.care.people.dto;
 
 import com.care.people.util.Gender;
 import com.care.people.util.PatientType;
-import jakarta.persistence.Column;
 import jakarta.validation.constraints.*;
 import lombok.*;
 import java.time.LocalDate;
@@ -28,7 +27,6 @@ public class PatientRequestDto {
             message = "mobile number must be 10 digits and start with 6, 7, 8, or 9"
     )
         String contactInfo;
-       @Column(columnDefinition = "text")
         String address;
 
 

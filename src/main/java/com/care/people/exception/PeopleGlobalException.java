@@ -1,7 +1,6 @@
 package com.care.people.exception;
 
 import org.springframework.dao.DataAccessException;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -167,18 +166,6 @@ public class PeopleGlobalException {
       //  body.put("existingPatientId", ex.getExistingPatientId());
         return ResponseEntity.status(409).body(body);
     }
-
-    // Safety net for DB race: unique key violation after pre-check
-//    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
-//    public ResponseEntity<Map<String,Object>> handleUniqueViolation(DataIntegrityViolationException ex) {
-//        Map<String,Object> body = new HashMap<>();
-//        body.put("status", 409);
-//        body.put("error", "Conflict");
-//        body.put("message", "Mobile already registered");
-//        return ResponseEntity.status(409).body(body);
-//    }
-
-
 
     /**
      * This method handles any generic Exception that is not explicitly handled by the other methods.

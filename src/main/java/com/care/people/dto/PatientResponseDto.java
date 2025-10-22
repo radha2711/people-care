@@ -2,7 +2,6 @@ package com.care.people.dto;
 
 import com.care.people.util.Gender;
 import com.care.people.util.PatientType;
-import jakarta.persistence.Id;
 import lombok.*;
 
 import java.time.LocalDate;

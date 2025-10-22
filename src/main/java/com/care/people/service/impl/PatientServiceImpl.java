@@ -3,8 +3,10 @@ package com.care.people.service.impl;
 
 import com.care.people.dto.PatientRequestDto;
 import com.care.people.dto.PatientResponseDto;
+import com.care.people.dto.PatientUpdateRequestDto;
 import com.care.people.entity.Patient;
 import com.care.people.exception.DuplicateMobileException;
+import com.care.people.exception.PatientNotFoundException;
 import com.care.people.repository.PatientRepository;
 import com.care.people.service.PatientService;
 import lombok.RequiredArgsConstructor;
@@ -27,7 +29,7 @@ public PatientServiceImpl(PatientRepository patientRepository){
 
     @Override
     public PatientResponseDto savePatient(PatientRequestDto patientRequestDto) {
-        // 1️⃣ Check if the contact number already exists
+        // 1. Check if the contact number already exists
         patientRepository.findByContactInfo(patientRequestDto.getContactInfo())
                 .ifPresent(existing -> {
                     String msg = String.format(
@@ -36,8 +38,6 @@ public PatientServiceImpl(PatientRepository patientRepository){
                     );
                     throw new DuplicateMobileException(msg);
                 });
-
-
 
          Patient patient =new Patient();
 
@@ -50,7 +50,6 @@ public PatientServiceImpl(PatientRepository patientRepository){
          patient.setPatientType(patientRequestDto.getPatientType());
          patient.setUpdatedAt(LocalDateTime.now());
          patient.setCreatedAt(LocalDateTime.now());
-
 
         Patient patientRepo = patientRepository.save(patient);
         String code = String.format("ptn_%04d", patient.getId());
@@ -78,9 +77,10 @@ public PatientServiceImpl(PatientRepository patientRepository){
     @Override
     public PatientResponseDto getById(int id) {
 
-        Patient patientRepo = patientRepository.findById(id).orElseThrow( () -> new RuntimeException("Patient not found with id: " + id));
+        Patient patientRepo = patientRepository.findById(id).orElseThrow( () -> new PatientNotFoundException(id));
 
         PatientResponseDto patientResponseDto = new PatientResponseDto();
+        patientResponseDto.setId(patientRepo.getId());
         patientResponseDto.setPatientId(patientRepo.getPatientId());
         patientResponseDto.setFirstName(patientRepo.getFirstName());
         patientResponseDto.setLastName(patientRepo.getLastName());
@@ -96,30 +96,28 @@ public PatientServiceImpl(PatientRepository patientRepository){
     }
 
     @Override
-    public PatientResponseDto updatePatientInfo(int id, PatientRequestDto patientRequestDto) {
+    public PatientResponseDto updatePatientInfo(int id, PatientUpdateRequestDto patientUpdateRequestDto) {
 
 
-       Patient patientRepo = patientRepository.findById(id).orElseThrow( () -> new RuntimeException("Patient not found with id: " + id));
-        patientRepo.setFirstName(patientRequestDto.getFirstName());
-        patientRepo.setLastName(patientRequestDto.getLastName());
-        patientRepo.setAddress(patientRequestDto.getAddress());
-        patientRepo.setGender(patientRequestDto.getGender());
-        patientRepo.setDob(patientRequestDto.getDob());
-        patientRepo.setPatientType(patientRequestDto.getPatientType());
-        patientRepo.setContactInfo(patientRequestDto.getContactInfo());
-
+       Patient patientRepo = patientRepository.findById(id).orElseThrow( () -> new PatientNotFoundException(id));
+        patientRepo.setAddress(patientUpdateRequestDto.getAddress());
+        patientRepo.setPatientType(patientUpdateRequestDto.getPatientType());
+        patientRepo.setContactInfo(patientUpdateRequestDto.getContactInfo());
 
        Patient updatedRepo = patientRepository.save(patientRepo);
        PatientResponseDto patientResponseDto = new PatientResponseDto();
-       patientResponseDto.setFirstName(updatedRepo.getFirstName());
-       patientResponseDto.setLastName(updatedRepo.getLastName());
-       patientResponseDto.setDob(updatedRepo.getDob());
-       patientResponseDto.setGender(updatedRepo.getGender());
+       patientResponseDto.setId(patientRepo.getId());
+       patientResponseDto.setPatientId(patientRepo.getPatientId());
+       patientResponseDto.setFirstName(patientRepo.getFirstName());
+       patientResponseDto.setLastName(patientRepo.getLastName());
+       patientResponseDto.setDob(patientRepo.getDob());
+       patientResponseDto.setGender(patientRepo.getGender());
        patientResponseDto.setAddress(updatedRepo.getAddress());
        patientResponseDto.setContactInfo(updatedRepo.getContactInfo());
        patientResponseDto.setPatientType(updatedRepo.getPatientType());
        patientResponseDto.setUpdatedAt(updatedRepo.getUpdatedAt());
-       patientResponseDto.setCreatedAt(updatedRepo.getCreatedAt());
+       patientResponseDto.setCreatedAt(patientRepo.getCreatedAt());
+
         return patientResponseDto;
     }
 }
