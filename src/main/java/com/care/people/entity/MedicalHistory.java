@@ -18,7 +18,7 @@ public class MedicalHistory {
     @GeneratedValue
     int id;
     @Column(name = "patient_id", insertable = false, updatable = false)
-    int patientId;
+    String patientId;
     LocalDate recordDate;
     String disease;
     String prescriptionSummary;
@@ -31,7 +31,7 @@ public class MedicalHistory {
     }
 
 
-    public MedicalHistory(int id, int patientId, String disease, String prescriptionSummary, String visitNotes) {
+    public MedicalHistory(int id, String patientId, String disease, String prescriptionSummary, String visitNotes) {
         this.id = id;
         this.patientId = patientId;
         this.recordDate = LocalDate.now();
@@ -56,11 +56,11 @@ public class MedicalHistory {
         this.id = id;
     }
 
-    public int getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 
-    public void setPatientId(int patientId) {
+    public void setPatientId(String patientId) {
         this.patientId = patientId;
     }
 

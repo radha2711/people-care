@@ -14,7 +14,7 @@ import java.time.LocalDate;
 public class MedicalHistoryResponseDto {
 
     int id;
-    int patientId;
+    String patientId;
     LocalDate recordDate;
     String disease;
     String visitNotes;
@@ -28,11 +28,11 @@ public class MedicalHistoryResponseDto {
         this.id = id;
     }
 
-    public int getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 
-    public void setPatientId(int patientId) {
+    public void setPatientId(String patientId) {
         this.patientId = patientId;
     }
 

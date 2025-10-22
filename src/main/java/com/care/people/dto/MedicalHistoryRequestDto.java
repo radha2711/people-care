@@ -15,7 +15,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class MedicalHistoryRequestDto {
 
-    int patientId;
+    String patientId;
     @NotNull(message = "date of record is required")
     LocalDate recordDate;
     @NotBlank
@@ -25,11 +25,11 @@ public class MedicalHistoryRequestDto {
     @NotBlank
     String prescriptionSummary;
 
-    public int getPatientId() {
+    public String getPatientId() {
         return patientId;
     }
 
-    public void setPatientId(int patientId) {
+    public void setPatientId(String patientId) {
         this.patientId = patientId;
     }
 

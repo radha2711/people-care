@@ -23,7 +23,7 @@ public class PatientController {
 
     @PostMapping("/patients")
     public ResponseEntity<PatientResponseDto> savePatient (@Valid @RequestBody PatientRequestDto patientrequestDto){
-        return ResponseEntity.ok(patientServiceImpl.savePatient(patientrequestDto));
+        return ResponseEntity.status(201).body(patientServiceImpl.savePatient(patientrequestDto));
     }
 
     @GetMapping("/patients/{id}")

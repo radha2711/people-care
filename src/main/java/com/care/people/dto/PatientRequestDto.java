@@ -5,19 +5,12 @@ import com.care.people.util.PatientType;
 import jakarta.persistence.Column;
 import jakarta.validation.constraints.*;
 import lombok.*;
-
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-
-
 
 @Getter
 @Setter
-
 public class PatientRequestDto {
-        @NotNull
-        @Positive
-        int userId;
+
         @NotBlank(message = " first name is required")
         String firstName;
         @NotBlank(message = "last name is required")
@@ -37,14 +30,13 @@ public class PatientRequestDto {
         String contactInfo;
        @Column(columnDefinition = "text")
         String address;
-        LocalDateTime createdAt;
-        LocalDateTime updatedAt;
+
 
     public PatientRequestDto() {
     }
 
-    public PatientRequestDto(int userId, String firstName, String lastName, LocalDate dob, Gender gender, PatientType patientType, String contactInfo, String address) {
-        this.userId = userId;
+    public PatientRequestDto( String firstName, String lastName, LocalDate dob, Gender gender, PatientType patientType, String contactInfo, String address) {
+
         this.firstName = firstName;
         this.lastName = lastName;
         this.dob = dob;
@@ -52,17 +44,10 @@ public class PatientRequestDto {
         this.patientType = patientType;
         this.contactInfo = contactInfo;
         this.address = address;
-        this.createdAt = LocalDateTime.now();
-        this.updatedAt = LocalDateTime.now();
+
     }
 
-    public int getUserId() {
-        return userId;
-    }
 
-    public void setUserId(int userId) {
-        this.userId = userId;
-    }
 
     public String getFirstName() {
         return firstName;
@@ -120,19 +105,5 @@ public class PatientRequestDto {
         this.address = address;
     }
 
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(LocalDateTime updatedAt) {
-        this.updatedAt = updatedAt;
-    }
 }

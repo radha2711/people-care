@@ -10,13 +10,11 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor
-@Builder
+
 public class PatientResponseDto {
 
-    int id;
-    int userId;
+    Integer id;
+    String patientId;
     String firstName;
     String lastName;
     PatientType patientType;
@@ -27,20 +25,37 @@ public class PatientResponseDto {
     LocalDateTime createdAt;
     LocalDateTime updatedAt;
 
-    public int getId() {
+    public PatientResponseDto(Integer id, String patientId, String firstName, String lastName, PatientType patientType, Gender gender, LocalDate dob, String contactInfo, String address) {
+        this.id = id;
+        this.patientId = patientId;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.patientType = patientType;
+        this.gender = gender;
+        this.dob = dob;
+        this.contactInfo = contactInfo;
+        this.address = address;
+        this.createdAt=LocalDateTime.now();
+        this.updatedAt=LocalDateTime.now();
+    }
+
+    public PatientResponseDto() {
+    }
+
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
-    public int getUserId() {
-        return userId;
+    public String getPatientId() {
+        return patientId;
     }
 
-    public void setUserId(int userId) {
-        this.userId = userId;
+    public void setPatientId(String patientId) {
+        this.patientId = patientId;
     }
 
     public String getFirstName() {
@@ -118,8 +133,8 @@ public class PatientResponseDto {
     @Override
     public String toString() {
         return "PatientResponseDto{" +
-                "id=" + id +
-                ", userId=" + userId +
+                ", id=" + id +
+                ", patientId=" + patientId +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
                 ", patientType=" + patientType +

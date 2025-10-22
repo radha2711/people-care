@@ -4,32 +4,29 @@ import com.care.people.util.Gender;
 import com.care.people.util.PatientType;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.cglib.core.Local;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-
 
 @Getter
 @Setter
 @Entity
 @Table(name = "patient")
+
 public class Patient {
 
 
     @Id
-    @GeneratedValue
-    int id;
-
-    @Column(name = "user_id", unique = true)
-    int userId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    Integer id;
+    @Column(name = "patient_id", unique = true)
+    String patientId;
     String firstName;
     String lastName;
     LocalDate dob;
     @Enumerated(EnumType.STRING)
     Gender gender;
+    @Column(nullable = false)
     String contactInfo;
     String address;
     @Enumerated(EnumType.STRING)
@@ -43,9 +40,9 @@ public class Patient {
     public Patient() {
     }
 
-    public Patient(int id, int userId, String firstName, String lastName, LocalDate dob, Gender gender, String contactInfo, String address, PatientType patientType) {
-        this.id = id;
-        this.userId = userId;
+    public Patient(Integer id, String patientId, String firstName, String lastName, LocalDate dob, Gender gender, String contactInfo, String address, PatientType patientType) {
+        this.id=id;
+        this.patientId = patientId;
         this.firstName = firstName;
         this.lastName = lastName;
         this.dob = dob;
@@ -66,20 +63,21 @@ public class Patient {
         if (medicalHistory != null) medicalHistory.setPatient(this);
     }
 
-    public int getId() {
+
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
-    public int getUserId() {
-        return userId;
+    public String getPatientId() {
+        return patientId;
     }
 
-    public void setUserId(int userId) {
-        this.userId = userId;
+    public void setPatientId(String patientId) {
+        this.patientId = patientId;
     }
 
     public String getFirstName() {
@@ -155,21 +153,21 @@ public class Patient {
     }
 
 
-
     @Override
     public String toString() {
         return "Patient{" +
                 "id=" + id +
-                ", userId=" + userId +
+                ", patientId='" + patientId + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
-                ", dob='" + dob + '\'' +
-                ", gender='" + gender + '\'' +
+                ", dob=" + dob +
+                ", gender=" + gender +
                 ", contactInfo='" + contactInfo + '\'' +
                 ", address='" + address + '\'' +
-                ", patientType='" + patientType + '\'' +
-                ", createdAt='" + createdAt + '\'' +
-                ", updatedAt='" + updatedAt + '\'' +
+                ", patientType=" + patientType +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
+                ", medicalHistory=" + medicalHistory +
                 '}';
     }
 }
