@@ -11,9 +11,14 @@ import com.care.people.repository.PatientRepository;
 import com.care.people.service.PatientService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -119,5 +124,25 @@ public PatientServiceImpl(PatientRepository patientRepository){
        patientResponseDto.setCreatedAt(patientRepo.getCreatedAt());
 
         return patientResponseDto;
+    }
+
+    public List<Patient> getAllPatients(){
+    return patientRepository.findAll();
+    }
+
+    public List<Patient> sortingFields(String field){
+    return patientRepository.findAll(Sort.by(Sort.Direction.ASC,field));
+    }
+
+    public Page<Patient> pagination(){
+    return patientRepository.findAll(Pageable.ofSize(5));
+    }
+
+    public Page<Patient> paginationWithOffset(int offset, int pageSize){
+    return patientRepository.findAll(PageRequest.of(offset,pageSize));
+    }
+
+    public Page<Patient> paginationWithDefaultOffset(int offset, int pageSize){
+        return patientRepository.findAll(PageRequest.of(offset,pageSize));
     }
 }
